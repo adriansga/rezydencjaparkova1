@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezydencja Parkova – Wypoczynek w Zabytkowym Parku | Warmia i Mazury</title>
+<meta name="description" content="Hotel w zabytkowym parku nad jeziorem Siercze. SPA, kręgielnia, restauracja. Tylko 800m od Wilczego Szańca. Zarezerwuj pobyt już dziś!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2D5016;
+  --primary-light: #3d6b1e;
+  --primary-glow: rgba(45, 80, 22, 0.35);
+  --gold: #C8A96E;
+  --gold-light: #e0c48a;
+  --cream: #F8F4EC;
+  --dark: #1A1A14;
+  --text: #3A3A2E;
+  --text-light: #6A6A5A;
+  --white: #FFFFFF;
+  --shadow: 0 4px 30px rgba(0,0,0,0.12);
+  --shadow-lg: 0 12px 60px rgba(0,0,0,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.25;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ====== BUTTONS ====== */
+.cta-button {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  animation: pulse 2.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+.cta-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.12);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cta-button:hover::after { opacity: 1; }
+.cta-button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
+
+.cta-outline {
+  display: inline-block;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 34px;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.cta-outline:hover { background: var(--gold); color: var(--dark); transform: translateY(-2px); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--primary-glow); }
+  50% { box-shadow: 0 0 0 10px rgba(45,80,22,0); }
+}
+
+/* ====== HEADER / NAV ====== */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+header.scrolled {
+  background: rgba(248,244,236,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--white);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  transition: color 0.3s;
+}
+header.scrolled .logo { color: var(--primary); }
+
+nav { display: flex; gap: 32px; align-items: center; }
+nav a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  transition: all 0.2s;
+}
+header.scrolled nav a { color: var(--text); }
+nav a:hover { color: var(--gold-light); }
+header.scrolled nav a:hover { color: var(--primary); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--dark) !important;
+  padding: 10px 22px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+header.scrolled .hamburger span { background: var(--primary); }
+
+/* ====== HERO ====== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(135deg, rgba(45,80,22,0.75) 0%, rgba(26,26,20,0.55) 50%, rgba(200,169,110,0.3) 100%),
+    url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/mnl4X8ZzLwHp4J4x/zdj_www_slider-AGBzB6QprzSzEKDD.png') center/cover no-repeat;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 120px 8% 80px;
+  max-width: 760px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,169,110,0.2);
+  border: 1px solid rgba(200,169,110,0.5);
+  color: var(--gold-light);
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  color: var(--white);
+  margin-bottom: 24px;
+  animation: fadeInUp 0.9s ease 0.2s forwards;
+  opacity: 0;
+  line-height: 1.15;
+}
+.hero h1 em { color: var(--gold-light); font-style: italic; }
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 40px;
+  max-width: 540px;
+  font-weight: 300;
+  animation: fadeInUp 0.9s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.9s ease 0.6s forwards;
+  opacity: 0;
+}
+
+/* TRUST BAR */
+.trust-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  background: rgba(26,26,20,0.85);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(200,169,110,0.3);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  z-index: 3;
+  animation: fadeIn 1s ease 0.8s forwards;
+  opacity: 0;
+}
+.trust-item {
+  padding: 18px 40px;
+  text-align: center;
+  border-right: 1px solid rgba(200,169,110,0.2);
+  flex: 1;
+  max-width: 220px;
+}
+.trust-item:last-child { border-right: none; }
+.trust-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.trust-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ====== SECTIONS ====== */
+section { padding: 100px 8%; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.section-tag::before { content: '— '; }
+
+.section-title {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  margin-bottom: 20px;
+  color: var(--dark);
+}
+.section-title em { color: var(--primary); font-style: italic; }
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 580px;
+  margin-bottom: 60px;
+  font-weight: 300;
+}
+
+/* ====== ABOUT / FEATURES ====== */
+.about-section { background: var(--white); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-img-wrap {
+  position: relative;
+}
+.about-img-wrap img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.about-img-badge {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  background: var(--primary);
+  color: var(--white);
+  padding: 28px;
+  border-radius: 2px;
+  text-align: center;
+  min-width: 140px;
+}
+.about-img-badge strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.about-img-badge span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.features-list { list-style: none; margin: 28px 0 40px; }
+.features-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+}
+.features-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.75rem;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* ====== ROOMS ====== */
+.rooms-section { background: var(--cream); }
+.rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+.room-card {
+  background: var(--white);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  transition: all 0.4s ease;
+  position: relative;
+}
+.room-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.room-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.room-card:hover .room-img { transform: scale(1.04); }
+
+.room-body { padding: 28px; }
+.room-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.room-body h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+  color: var(--dark);
+}
+.room-body p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px; line-height: 1.6; }
+
+.room-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  padding-top: 18px;
+}
+.price-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+.price-val span { font-size: 0.82rem; font-family: 'Jost', sans-serif; color: var(--text-light); font-weight: 400; }
+
+.room-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ====== AMENITIES ====== */
+.amenities-section {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+.amenities-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8A96E' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.amenities-section .section-tag { color: var(--gold); }
+.amenities-section .section-title { color: var(--white); }
+.amenities-section .section-desc { color: rgba(255,255,255,0.55); }
+
+.amenities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 20px; }
+.amenity-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,169,110,0.15);
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.amenity-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.amenity-item:hover::after { transform: scaleX(1); }
+.amenity-item:hover { background: rgba(200,169,110,0.08); }
+
+.amenity-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.amenity-name { color: var(--white); font-size: 0.95rem; font-weight: 500; margin-bottom: 8px; }
+.amenity-desc { color: rgba(255,255,255,0.45); font-size: 0.82rem; line-height: 1.5; }
+
+/* ====== LOCATION ====== */
+.location-section { background: var(--white); }
+.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.location-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.loc-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.loc-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.loc-desc { font-size: 0.87rem; color: var(--text-light); }
+
+.location-map {
+  height: 450px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.location-map iframe { width: 100%; height: 100%; border: none; }
+
+/* ====== TESTIMONIALS ====== */
+.testimonials-section { background: var(--cream); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.testi-card {
+  background: var(--white);
+  padding: 36px;
+  border-radius: 3px;
+  position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+.testi-card:hover { transform: translateY(-4px); }
+.testi-quote {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+.testi-text { font-size: 0.95rem; color: var(--text); line-height: 1.7; margin-bottom: 28px; font-style: italic; }
+.testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; letter-spacing: 2px; }
+.testi-author { display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(0,0,0,0.07); padding-top: 20px; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.testi-name { font-weight: 600; font-size: 0.9rem; }
+.testi-loc { font-size: 0.78rem; color: var(--text-light); }
+
+/* ====== FAQ ====== */
+.faq-section { background: var(--white); }
+.faq-wrap { max-width: 760px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid rgba(0,0,0,0.08); }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  gap: 20px;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--primary); }
+.faq-icon {
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.faq-item.open .faq-icon { background: var(--primary); color: white; transform: rotate(45deg); }
+.faq-a {
+  font-size: 0.93rem;
+  color: var(--text-light);
+  line-height: 1.75;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 22px; }
+
+/* ====== CONTACT / BOOKING SECTION ====== */
+.booking-section {
+  background: var(--primary);
+  padding: 100px 8%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.booking-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(200,169,110,0.2) 0%, transparent 60%);
+}
+.booking-section h2 {
+  color: var(--white);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: 16px;
+  position: relative;
+}
+.booking-section p { color: rgba(255,255,255,0.75); font-size: 1.05rem; margin-bottom: 44px; font-weight: 300; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+.booking-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+.booking-section .cta-button { background: var(--gold); color: var(--dark); }
+.booking-section .cta-button:hover { background: var(--gold-light); }
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.contact-item { text-align: center; }
+.contact-item .label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+.contact-item a { color: var(--white); font-size: 1.1rem; font-weight: 500; }
+.contact-item a:hover { color: var(--gold-light); }
+
+/* ====== FOOTER ====== */
+footer {
+  background: var(--dark);
+  padding: 60px 8% 32px;
+  border-top: 1px solid rgba(200,169,110,0.2);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 48px;
+}
+.footer-brand .logo-foot {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+.footer-brand p { color: rgba(255,255,255,0.45); font-size: 0.87rem; line-height: 1.7; }
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ====== FLOATING ELEMENTS ====== */
+.fab-phone {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 60px; height: 60px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px var(--primary-glow);
+  z-index: 900;
+  animation: fabPulse 2s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.fab-phone:hover { transform: scale(1.1); }
+.fab-phone svg { width: 26px; height: 26px; fill: white; }
+
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 4px 24px var(--primary-glow); }
+  50% { box-shadow: 0 4px 40px rgba(45,80,22,0.5), 0 0 0 14px rgba(45,80,22,0.08); }
+}
+
+/* Sticky mobile CTA */
+.sticky-cta-mobile {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--primary);
+  z-index: 800;
+  padding: 12px 20px;
+  text-align: center;
+}
+.sticky-cta-mobile a {
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ====== SOCIAL PROOF TOAST ====== */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 24px;
+  background: var(--white);
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  max-width: 280px;
+  z-index: 850;
+  opacity: 0;
+  transform: translateX(-120%);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-left: 3px solid var(--primary);
+}
+.toast.show { opacity: 1; transform: translateX(0); }
+.toast-icon { font-size: 1.5rem; flex-shrink: 0; }
+.toast-text strong { color: var(--primary); }
+
+/* ====== EXIT POPUP ====== */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,26,20,0.8);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay.show { display: flex; }
+.popup {
+  background: var(--white);
+  max-width: 520px; width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.popup-img { width: 100%; height: 200px; object-fit: cover; }
+.popup-body { padding: 40px; text-align: center; }
+.popup-tag { color: var(--primary); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
+.popup-body h3 { font-size: 1.7rem; margin-bottom: 12px; color: var(--dark); }
+.popup-body p { color: var(--text-light); font-size: 0.93rem; margin-bottom: 28px; }
+.popup-close {
+  position: absolute; top: 12px; right: 14px;
+  background: rgba(255,255,255,0.9);
+  border: none; cursor: pointer;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.popup-close:hover { background: var(--dark); color: white; }
+
+/* ====== COOKIE BANNER ====== */
+.cookie-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(26,26,20,0.97);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(200,169,110,0.2);
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+.cookie-banner.show { transform: translateY(0); }
+.cookie-text { color: rgba(255,255,255,0.7); font-size: 0.85rem; flex: 1; min-width: 260px; }
+.cookie-text a { color: var(--gold); }
+.cookie-btns { display: flex; gap: 10px; flex-shrink: 0; }
+.cookie-accept {
+  background: var(--primary);
+  color: white; border: none;
+  padding: 10px 22px; border-radius: 3px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: background 0.2s;
+}
+.cookie-accept:hover { background: var(--primary-light); }
+.cookie-reject {
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 18px; border-radius: 3px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cookie-reject:hover { color: rgba(255,255,255,0.8); }
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== MOBILE ====== */
+@media (max-width: 968px) {
+  section { padding: 70px 5%; }
+  .about-grid, .location-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-img-wrap img { height: 380px; }
+  .about-img-badge { right: 0; bottom: -16px; }
+  .rooms-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .trust-bar { flex-wrap: wrap; }
+  .trust-item { border-right: none; border-bottom: 1px solid rgba(200,169,110,0.15); min-width: 50%; max-width: none; padding: 14px; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  nav { display: none; }
+  nav.open { display: flex; flex-direction: column; position: fixed; inset: 0; top: 72px; background: var(--cream); padding: 40px 8%; gap: 24px; z-index: 999; }
+  nav.open a { color: var(--text); font-size: 1.3rem; }
+  .hamburger { display: flex; }
+  .fab-phone { bottom: 80px; }
+  .sticky-cta-mobile { display: block; }
+  .hero-content { padding: 100px 5% 60px; }
+  .toast { left: 12px; max-width: 240px; }
+}
+
+@media (max-width: 540px) {
+  .amenities-grid { grid-template-columns: 1fr; }
+  .trust-item { min-width: 100%; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== COOKIE BANNER ====== -->
+<div class="cookie-banner" id="cookieBanner">
+  <p class="cookie-text">
+    Używamy plików cookies, aby zapewnić Ci najlepsze doświadczenia na naszej stronie. Kontynuując przeglądanie, zgadzasz się na ich użycie. <a href="#">Polityka prywatności</a>
+  </p>
+  <div class="cookie-btns">
+    <button class="cookie-reject" onclick="closeCookie()">Odrzuć</button>
+    <button class="cookie-accept" onclick="closeCookie()">Akceptuję</button>
+  </div>
+</div>
+
+<!-- ====== FLOATING PHONE ====== -->
+<a href="tel:+48886120501" class="fab-phone" title="Zadzwoń do nas">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+  </svg>
+</a>
+
+<!-- ====== STICKY MOBILE CTA ====== -->
+<div class="sticky-cta-mobile">
+  <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135">📅 Zarezerwuj termin online</a>
+</div>
+
+<!-- ====== SOCIAL PROOF TOAST ====== -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🏨</span>
+  <span class="toast-text" id="toastText"></span>
+</div>
+
+<!-- ====== HEADER ====== -->
+<header id="header">
+  <a href="#" class="logo">Rezydencja Parkova</a>
+  <nav id="nav">
+    <a href="#o-nas">O nas</a>
+    <a href="#pokoje">Pokoje</a>
+    <a href="#udogodnienia">Udogodnienia</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="nav-cta">Zarezerwuj</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      ✦ Warmia i Mazury — Zabytkowy park od 1913 roku
+    </div>
+    <h1>Wypoczynek<br>w <em>Sercu Natury</em><br>Warmii i Mazur</h1>
+    <p class="hero-sub">
+      Historyczny pałac, jezioro Siercze, 4 ha parku i SPA — wszystko 800 m od Wilczego Szańca. Idealne miejsce na weekendowy relaks i niezapomniane uroczystości.
+    </p>
+    <div class="hero-btns">
+      <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-button">Zarezerwuj pobyt</a>
+      <a href="#pokoje" class="cta-outline">Sprawdź pokoje</a>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-num">1913</div>
+      <div class="trust-label">Rok budowy pałacu</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">4 ha</div>
+      <div class="trust-label">Zabytkowy park</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">800 m</div>
+      <div class="trust-label">Od Wilczego Szańca</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">⭐ 4.9</div>
+      <div class="trust-label">Średnia ocena gości</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== O NAS ====== -->
+<section class="about-section" id="o-nas">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=583,fit=crop/mnl4X8ZzLwHp4J4x/parkova_www_zdj_1-1-mxB2BZgBMxIKJqgP.png" alt="Rezydencja Parkova widok zewnętrzny">
+      <div class="about-img-badge">
+        <strong>111</strong>
+        <span>lat tradycji</span>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay: 0.15s;">
+      <span class="section-tag">Nasza historia</span>
+      <h2 class="section-title">Wyjątkowe miejsce<br>łączące <em>historię z komfortem</em></h2>
+      <p class="section-desc">
+        Rezydencja Parkova to połączenie nowoczesnego komfortu z urokiem historycznej architektury. Zabytkowy budynek z 1913 roku, otoczony 4 hektarami malowniczego parku, blisko jeziora Siercze i lasów Warmii.
+      </p>
+      <ul class="features-list">
+        <li>Romantyczne weekendy i rodzinny wypoczynek w otoczeniu przyrody</li>
+        <li>Organizacja wesel, uroczystości i konferencji na najwyższym poziomie</li>
+        <li>Pełna strefa SPA — sauna, wanny z hydromasażem, masaże</li>
+        <li>Wyśmienita kuchnia: śniadania, obiady, kolacje — opcja all inclusive</li>
+        <li>Zwierzęta mile widziane — idealne miejsce z pupilem</li>
+      </ul>
+      <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-button">Sprawdź dostępność</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== POKOJE ====== -->
+<section class="rooms-section" id="pokoje">
+  <div class="reveal">
+    <span class="section-tag">Zakwaterowanie</span>
+    <h2 class="section-title">Nasze <em>Pokoje</em></h2>
+    <p class="section-desc">Przytulne, jasne wnętrza w pastelowych barwach z prywatnymi łazienkami i widokiem na park lub jezioro.</p>
+  </div>
+
+  <div class="rooms-grid">
+    <div class="room-card reveal">
+      <div class="room-tag">🌟 Bestseller</div>
+      <img class="room-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=709,fit=crop/mnl4X8ZzLwHp4J4x/parkova_www_zdj_7-mv0PyekRlGS059qZ.png" alt="Pokój Pałacowy VIP">
+      <div class="room-body">
+        <div class="room-type">Pokój Pałacowy</div>
+        <h3>VIP z Widokiem na Jezioro</h3>
+        <p>Elegancki pokój w zabytkowym pałacu z panoramicznym widokiem na jezioro Siercze — idealny na romantyczny wypad.</p>
+        <div class="room-price">
+          <div class="price-val">280 PLN <span>/ doba</span></div>
+          <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-outline">Zarezerwuj</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card reveal" style="transition-delay: 0.12s;">
+      <img class="room-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=709,fit=crop/mnl4X8ZzLwHp4J4x/gemini_generated_image_sdyx3ssdyx3ssdyx-AE070aaN79tnrxLx.png" alt="Pokój Dworkowy">
+      <div class="room-body">
+        <div class="room-type">Pokój Dworkowy</div>
+        <h3>Przytulny w Otoczeniu Lasu</h3>
+        <p>Spokojny pokój w budynku dworkowym otoczonym lasem — doskonały na rodzinne wakacje i weekendowy wypoczynek.</p>
+        <div class="room-price">
+          <div class="price-val">255 PLN <span>/ doba</span></div>
+          <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-outline">Zarezerwuj</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card reveal" style="transition-delay: 0.24s;">
+      <img class="room-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=583,fit=crop/mnl4X8ZzLwHp4J4x/parkova_www_zdj_2-dJoPo5rL3zC2KQnZ.png" alt="Pokój Rodzinny">
+      <div class="room-body">
+        <div class="room-type">Pokój Rodzinny</div>
+        <h3>Czteroosobowy dla Rodzin</h3>
+        <p>Przestronny pokój 4-osobowy z pełnym wyposażeniem — idealny dla rodzin z dziećmi chcących aktywnie wypoczywać.</p>
+        <div class="room-price">
+          <div class="price-val">from 320 PLN <span>/ doba</span></div>
+          <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-outline">Zarezerwuj</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== UDOGODNIENIA ====== -->
+<section class="amenities-section" id="udogodnienia">
+  <div class="reveal">
+    <span class="section-tag">Na miejscu</span>
+    <h2 class="section-title">Wszystko czego <em>potrzebujesz</em></h2>
+    <p class="section-desc">Pełna infrastruktura rekreacyjna, gastronomia i strefa wellness — bez konieczności wyjeżdżania z obiektu.</p>
+  </div>
+
+  <div class="amenities-grid">
+    <div class="amenity-item reveal">
+      <div class="amenity-icon">🧖‍♀️</div>
+      <div class="amenity-name">Strefa SPA</div>
+      <div class="amenity-desc">Sauna, wanny z hydromasażem, masaże relaksacyjne</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.1s">
+      <div class="amenity-icon">🍽️</div>
+      <div class="amenity-name">Restauracja & Bar</div>
+      <div class="amenity-desc">Tradycyjna kuchnia z nowoczesnym akcentem, opcja All Inclusive</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.2s">
+      <div class="amenity-icon">🎳</div>
+      <div class="amenity-name">Kręgielnia & Bilard</div>
+      <div class="amenity-desc">Rozrywka dla całej rodziny na każdą pogodę</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.3s">
+      <div class="amenity-icon">🎾</div>
+      <div class="amenity-name">Kort Tenisowy</div>
+      <div class="amenity-desc">Tenis ziemny i siatkówka plażowa w pięknej scenerii</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.4s">
+      <div class="amenity-icon">🏛️</div>
+      <div class="amenity-name">Sala Konferencyjna</div>
+      <div class="amenity-desc">Spotkania biznesowe, szkolenia, eventy firmowe</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.5s">
+      <div class="amenity-icon">💒</div>
+      <div class="amenity-name">Wesela & Uroczystości</div>
+      <div class="amenity-desc">Niezapomniane przyjęcia w historycznym wnętrzu</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.6s">
+      <div class="amenity-icon">🌊</div>
+      <div class="amenity-name">Jezioro Siercze</div>
+      <div class="amenity-desc">Kilkadziesiąt kroków — pływanie i zachody słońca</div>
+    </div>
+    <div class="amenity-item reveal" style="transition-delay:0.7s">
+      <div class="amenity-icon">🐾</div>
+      <div class="amenity-name">Przyjazny Pupilom</div>
+      <div class="amenity-desc">Przyjmujemy zwierzęta — urlop razem z psem</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LOKALIZACJA ====== -->
+<section class="location-section" id="lokalizacja">
+  <div class="location-grid">
+    <div class="reveal">
+      <span class="section-tag">Gdzie jesteśmy</span>
+      <h2 class="section-title">W <em>sercu</em> Warmii i Mazur</h2>
+      <p class="section-desc">Otoczona lasami i jeziorem, zaledwie kilka minut od historycznych atrakcji regionu.</p>
+
+      <div class="location-card">
+        <div class="loc-icon">🏰</div>
+        <div>
+          <div class="loc-title">800 m od Wilczego Szańca</div>
+          <div class="loc-desc">Historyczna kwatera Hitlera — jedna z największych atrakcji Mazur</div>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="loc-icon">🌊</div>
+        <div>
+          <div class="loc-title">Bezpośrednie sąsiedztwo jeziora Siercze</div>
+          <div class="loc-desc">Kilkadziesiąt kroków od plaży — pływanie, kajaki, zachody słońca</div>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="loc-icon">🌳</div>
+        <div>
+          <div class="loc-title">4 hektary zabytkowego parku</div>
+          <div class="loc-desc">Poranne spacery wśród stuletniej zieleni, cisza i kontakt z przyrodą</div>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="loc-icon">🎟️</div>
+        <div>
+          <div class="loc-title">Zniżki na lokalne atrakcje</div>
+          <div class="loc-desc">Rabaty dla gości na atrakcje turystyczne Warmii i Mazur</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="location-map reveal" style="transition-delay:0.2s">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2356.3!2d21.4897!3d54.0789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471d22cde0fe9e07%3A0xb9b2f03d16f1b6e5!2sRezydencja%20Parkova!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ====== OPINIE ====== -->
+<section class="testimonials-section" id="opinie">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+    <span class="section-tag">Co mówią nasi goście</span>
+    <h2 class="section-title">Opinie, które <em>mówią same za siebie</em></h2>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Niesamowite miejsce! Pokój z widokiem na jezioro, cisza, przepiękny park. Sauna i wanny jacuzzi to absolutny must-have. Wrócimy już za kilka tygodni!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KM</div>
+        <div>
+          <div class="testi-name">Katarzyna M.</div>
+          <div class="testi-loc">Warszawa — pobyt romantyczny</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:0.15s">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Wesele marzeń! Obsługa perfekcyjna, kuchnia wyśmienita, a klimat historycznego pałacu sprawił, że to była niezapomniana noc. Dziękujemy całemu zespołowi!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AW</div>
+        <div>
+          <div class="testi-name">Anna & Wojtek W.</div>
+          <div class="testi-loc">Kraków — wesele 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:0.3s">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Zorganizowaliśmy tu konferencję firmową. Sala świetnie wyposażona, wyżywienie na bardzo wysokim poziomie, a wieczorny spacer do Wilczego Szańca zrobił ogromne wrażenie na ekipie.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PJ</div>
+        <div>
+          <div class="testi-name">Piotr J.</div>
+          <div class="testi-loc">Gdańsk — konferencja firmowa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="faq-section">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+    <span class="section-tag">Pytania i odpowiedzi</span>
+    <h2 class="section-title">Najczęściej <em>zadawane pytania</em></h2>
+  </div>
+
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <div class="faq-q">
+        Jak daleko jest Rezydencja Parkova od Wilczego Szańca?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Zaledwie 800 metrów — dosłownie kilka minut spacerem przez las. To jedna z największych zalet naszej lokalizacji. Nasi goście mogą zwiedzać Wilczy Szaniec samodzielnie, bez konieczności korzystania z samochodu.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        Jakie opcje wyżywienia są dostępne?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Oferujemy trzy pakiety: samo śniadanie, śniadanie + obiadokolacja oraz pełen All Inclusive. Restauracja i bar są dostępne dla wszystkich gości. Kuchnia opiera się na tradycyjnych smakach Warmii i Mazur z nowoczesnym akcentem.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        Czy mogę przyjechać ze zwierzęciem?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Tak, jesteśmy obiektem przyjaznym zwierzętom! Czworonożni goście są mile widziani. Prosimy jedynie o wcześniejszy kontakt telefoniczny w celu ustalenia szczegółów.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        Czy można zorganizować wesele lub konferencję?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Absolutnie! Organizujemy wesela, uroczystości rodzinne, konferencje i eventy firmowe. Historyczny klimat pałacu, 4 hektary parku i profesjonalna obsługa gwarantują niezapomniane przeżycia. Prosimy o kontakt w celu ustalenia szczegółów i oferty.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        Jakie atrakcje są dostępne na miejscu?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Na terenie obiektu znajdziesz: strefę SPA (sauna, jacuzzi), kręgielnię, bilard, kort tenisowy, boisko do siatkówki plażowej, restaurację i bar. W kilkudziesięciu krokach jest jezioro Siercze. Goście mogą też korzystać ze zniżek na lokalne atrakcje Warmii i Mazur.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        Czy jest darmowy parking i Wi-Fi?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Tak — bezpłatny parking na terenie obiektu oraz szybkie Wi-Fi są dostępne dla wszystkich gości bez dodatkowych opłat.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BOOKING / CONTACT ====== -->
+<section class="booking-section" id="kontakt">
+  <h2>Zarezerwuj swój <em style="color:var(--gold-light)">wypoczynek</em><br>już dziś</h2>
+  <p>Sprawdź dostępność terminów online lub zadzwoń — chętnie pomożemy dobrać idealny pakiet dla Ciebie i Twoich bliskich.</p>
+  <div class="booking-btns">
+    <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-button">📅 Rezerwuj Online</a>
+    <a href="tel:+48886120501" class="cta-outline">📞 Zadzwoń do nas</a>
+  </div>
+
+  <div class="contact-row">
+    <div class="contact-item">
+      <div class="label">Telefon</div>
+      <a href="tel:+48886120501">+48 886 120 501</a>
+    </div>
+    <div class="contact-item">
+      <div class="label">E-mail</div>
+      <a href="mailto:biuro@rezydencjaparkova.pl">biuro@rezydencjaparkova.pl</a>
+    </div>
+    <div class="contact-item">
+      <div class="label">Adres</div>
+      <a href="https://maps.google.com/?q=Rezydencja+Parkova+Warmia+Mazury">Gierłoż, Warmia i Mazury</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-foot">Rezydencja Parkova</div>
+      <p>Wyjątkowy obiekt hotelowy w zabytkowym parku nad jeziorem Siercze. Historia, natura i komfort w jednym miejscu — zaledwie 800 m od Wilczego Szańca.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Nawigacja</h4>
+      <ul>
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#pokoje">Pokoje</a></li>
+        <li><a href="#udogodnienia">Udogodnienia</a></li>
+        <li><a href="#opinie">Opinie gości</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+48886120501">+48 886 120 501</a></li>
+        <li><a href="mailto:biuro@rezydencjaparkova.pl">biuro@rezydencjaparkova.pl</a></li>
+        <li><a href="#">Polityka prywatności</a></li>
+        <li><a href="#">RODO</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Rezydencja Parkova. Wszelkie prawa zastrzeżone.</p>
+    <div class="footer-social">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Instagram">ig</a>
+      <a href="#" title="Google">g</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ====== EXIT POPUP ====== -->
+<div class="overlay" id="exitPopup">
+  <div class="popup">
+    <img class="popup-img" src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=583,fit=crop/mnl4X8ZzLwHp4J4x/parkova_www_zdj_1-1-mxB2BZgBMxIKJqgP.png" alt="Rezydencja Parkova">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-body">
+      <div class="popup-tag">Specjalna oferta</div>
+      <h3>Zanim wyjdziesz...</h3>
+      <p>Zarezerwuj pobyt dziś i zapytaj o aktualną ofertę specjalną lub pakiet weekendowy dla dwojga!</p>
+      <a href="https://mobile-calendar.com/booking-engine/?id=855398bb07951c9b3038828d06ae13fe58eea&rooms_id=280086,280095,280096,280099,280100,280135" class="cta-button" onclick="closePopup()" style="width:100%; text-align:center; display:block;">Sprawdź dostępność</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Nav toggle
+function toggleNav() {
+  document.getElementById('nav').classList.toggle('open');
+}
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Cookie banner
+window.addEventListener('load', () => {
+  if (!localStorage.getItem('cookieOk')) {
+    setTimeout(() => document.getElementById('cookieBanner').classList.add('show'), 1500);
+  }
+});
+function closeCookie() {
+  document.getElementById('cookieBanner').classList.remove('show');
+  localStorage.setItem('cookieOk', '1');
+}
+
+// Social proof toast
+const messages = [
+  { text: 'Gość z <strong>Warszawy</strong> właśnie zarezerwował pobyt 🏨', icon: '📅' },
+  { text: 'Para z <strong>Krakowa</strong> sprawdza dostępność na weekend ❤️', icon: '🔍' },
+  { text: 'Rodzina z <strong>Gdańska</strong> wybrała pokój rodzinny 👨‍👩‍👧‍👦', icon: '✅' },
+  { text: 'Klientka z <strong>Poznania</strong> zapytała o organizację wesela 💒', icon: '💌' },
+  { text: 'Firma z <strong>Wrocławia</strong> zarezerwowała salę konferencyjną 💼', icon: '📋' },
+];
+let tIdx = 0;
+function showToast() {
+  const toast = document.getElementById('toast');
+  const msg = messages[tIdx % messages.length];
+  document.getElementById('toastText').innerHTML = msg.text;
+  toast.querySelector('.toast-icon').textContent = msg.icon;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  tIdx++;
+  setTimeout(showToast, 8000 + Math.random() * 5000);
+}
+setTimeout(showToast, 5000);
+
+// Exit intent popup
+let popupShown = false;
+document.addEventListener('mouseleave', (e) => {
+  if (e.clientY <= 0 && !popupShown && !sessionStorage.getItem('exitShown')) {
+    document.getElementById('exitPopup').classList.add('show');
+    popupShown = true;
+    sessionStorage.setItem('exitShown', '1');
+  }
+});
+function closePopup() {
+  document.getElementById('exitPopup').classList.remove('show');
+}
+</script>
+</body>
+</html>
